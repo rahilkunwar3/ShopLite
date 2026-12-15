@@ -1,5 +1,3 @@
-import React from 'react'
-
 export type SortOption = "featured" | "price-asc" | "price-desc" | "title-asc";
 
 interface SortSelectProps{

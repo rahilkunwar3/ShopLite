@@ -2,7 +2,6 @@ import {Routes, Route} from "react-router-dom";
 import Home from "./pages/Home";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
-import Header from "./components/layout/Header";
 import PageLayout from "./components/layout/PageLayout";
 import ProductDetails from "./pages/ProductDetails";
 import OrderSuccess from "./pages/OrderSuccess";

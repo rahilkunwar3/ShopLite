@@ -1,7 +1,6 @@
-import React from 'react'
 import Container from './Container';
 import { Link } from 'react-router-dom';
-import { LuGithub, LuLinkedin, LuTwitter } from 'react-icons/lu'
+import { LuGithub, LuLinkedin} from 'react-icons/lu'
 
 const Footer = () => {
     const currentYear = new Date().getFullYear();

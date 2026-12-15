@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import Container from '../components/layout/Container'
 import SearchBar from '../features/SearchBar'
 import CategoryFilter from '../features/CategoryFilter'
