@@ -9,20 +9,24 @@ export async function fetchProducts(): Promise<Product[]> {
 
     const data = await response.json();
 
-    return data.map((item: {
+    return data.map(
+      (item: {
         id: number;
         title: string;
         price: number;
         description: string;
         category: string;
         image: string;
-    }) =>({
+        rating?: { rate: number; count: number };
+      }) => ({
         id: item.id,
-        title: item.title.slice(0,25) + (item.title.length > 25 ? "...":""),
+        title: item.title,
         price: item.price,
         description: item.description,
         category: item.category,
-        image: item.image
-    }))
+        image: item.image,
+        rating: item.rating,
+      }),
+    );
     
 }

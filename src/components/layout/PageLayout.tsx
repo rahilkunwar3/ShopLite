@@ -1,6 +1,7 @@
 import {Outlet} from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
+import CartDrawer from "../../features/cart/CartDrawer";
 
 
 export default function PageLayout(){
@@ -11,6 +12,7 @@ export default function PageLayout(){
                 <Outlet/>
             </main>
             <Footer/>
+            <CartDrawer/>
         </div>
     )
 }
