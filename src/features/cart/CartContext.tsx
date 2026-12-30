@@ -1,4 +1,4 @@
-import { useReducer, useEffect} from "react";
+import { useReducer, useEffect, useState} from "react";
 import type {ReactNode} from "react";
 import { type CartItem, type Product } from "../../types";
 import { CartContext} from "./cartContextValue";
@@ -43,6 +43,8 @@ export function CartProvider({children}: {children: ReactNode}){
         return saved ? JSON.parse(saved) : [];
     });
 
+    const [isCartOpen, setIsCartOpen] = useState(false);
+
     useEffect(() =>{
         localStorage.setItem("shoplite_cart", JSON.stringify(cart))
     },[cart]);
@@ -65,8 +67,11 @@ export function CartProvider({children}: {children: ReactNode}){
         dispatch({type: "CLEAR_CART"});
     }
 
+    const openCart = () => setIsCartOpen(true);
+    const closeCart = () => setIsCartOpen(false);
+ 
     return (
-        <CartContext.Provider value={{cart, addToCart, removeFromCart, updateQuantity, clearCart, cartCount}}>
+        <CartContext.Provider value={{cart, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, isCartOpen, openCart, closeCart}}>
             {children}
         </CartContext.Provider>
     );

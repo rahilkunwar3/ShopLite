@@ -1,16 +1,16 @@
 import { Link } from "react-router-dom";
 import { type CartItem as CartItemType } from "../../types";
-import { useCart } from "../../hooks/useCart";
 import { formatCurrency } from "../../utils/formatCurrency";
 import QuantitySelector from "../../components/common/QuantitySelector";
 import { LuTrash2 } from "react-icons/lu";
 
 interface CartItemProps {
     item: CartItemType;
+    onQuantityChange: (qty: number) => void;
+    onRemove: () => void;
 }
 
-export default function CartItem({item}: CartItemProps){
-    const { updateQuantity, removeFromCart} = useCart();
+export default function CartItem({item, onQuantityChange, onRemove}: CartItemProps){
 
     return(
         <div className="flex flex-col sm:flex-row items-center gap-4 py-6 border-b border-gray-200">
@@ -31,14 +31,14 @@ export default function CartItem({item}: CartItemProps){
                 </div>
 
                 <div className="flex items-center gap-6">
-                    <QuantitySelector quantity={item.quantity} onChange={(newQty) => updateQuantity(item.product.id, newQty)}
+                    <QuantitySelector quantity={item.quantity} onChange={onQuantityChange}
                         min={1}/>
 
                     <div className="font-bold text-gray-900 w-20 text-right">
                         {formatCurrency(item.product.price * item.quantity)}
                     </div>
 
-                    <button onClick={() => removeFromCart(item.product.id)}
+                    <button onClick={onRemove}
                         className="text-gray-400 hover:text-red-500 transition-colors p-2">
                         <LuTrash2 size={20}/>
                     </button>
